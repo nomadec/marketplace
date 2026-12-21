@@ -10,6 +10,14 @@ import { decide, modeOf } from '../../lib/pick.mjs';
 
 export { t3call };
 export const runtimeLock = (o, work) => withLock(`${o.home}:runtime`, work, () => ({ status: 'busy', reason: 'locked' }));
+export async function retryOnLock(work, { attempts = 50, delayMs = 200 } = {}) {
+  let result = work();
+  for (let retry = 0; result?.reason === 'locked' && retry < attempts; retry++) {
+    await new Promise(resolve => setTimeout(resolve, delayMs));
+    result = work();
+  }
+  return result;
+}
 // runner.json is read and rewritten on every check; keep only the recent turns needed for recovery.
 export const HISTORY_LIMIT = 100;
 
@@ -214,9 +222,12 @@ export async function runtimeMain() {
     result = intake(o, { dry: args.includes('--dry-run') });
   } else if (action === 'inbox') result = inbox(o);
   else if (action === 'inbox-open' && !args.length) result = openInbox(o);
-  else if (action === 'inbox-resume' && args.length === 1) result = resumeInbox(o, args[0]);
+  else if (action === 'inbox-resume' && args.length === 1) result = await retryOnLock(() => resumeInbox(o, args[0]));
   else if (action === 'work' && args.length === 1) result = tick(o, { attendedId: args[0] });
-  else if (action === 'answer' && args.length === 3 && args[1] === '--file') result = answer(o, args[0], fs.readFileSync(args[2], 'utf8'));
+  else if (action === 'answer' && args.length === 3 && args[1] === '--file') {
+    const text = fs.readFileSync(args[2], 'utf8');
+    result = await retryOnLock(() => answer(o, args[0], text));
+  }
   else if (['schedule-install', 'enable', 'disable', 'schedule-status', 'schedule-run', 'schedule-uninstall'].includes(action)) {
     const { schedule } = await import('./schedule.mjs');
     result = await schedule(o, action, args);
