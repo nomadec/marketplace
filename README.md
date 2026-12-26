@@ -22,7 +22,7 @@ Then `/umka:run` works in any new session. See `umka/README.md` for the loop, it
 
 | Plugin | What it is |
 | --- | --- |
-| [`umka`](umka/README.md) | The delivery loop: a unit of work is a beads epic, one child per phase; a turn is one phase in one fresh session; checkpoints are closed by a human. A skills library (Umka's own and forks of third-party skills), a phase registry that assembles them into journeys, a `Stop` hook, and two runtimes, terminal and T3 Code, that start turns from a timer. |
+| [`umka`](umka/README.md) | The delivery loop: a unit of work is a beads epic, one child per phase; a turn is one phase in one fresh session; checkpoints are closed by a human. A skills library (Umka's own, the owner's `addressing-pr-comments` and forks of third-party skills), a phase registry that assembles them into journeys, a `Stop` hook, and two runtimes, terminal and T3 Code, that start turns from a timer. |
 
 ## Local T3 Code setup
 

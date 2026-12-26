@@ -28,4 +28,4 @@ An open thread **waits for a reply** when its last comment does not start with `
 
 **Reconcile:** no open thread waits for a reply: done.
 
-**Close out:** commits pushed and this is round 1 or 2: `review round N+1` is laid and `qa plan wave M` is blocked by it too. Round 3 with commits pushed: `qa plan wave M` only. Nothing pushed after a passed wave: nothing new; the `approve merge` checkpoint behind this item is next, and its brief carries every thread still open with why it is open.
+**Close out:** commits pushed and this is round 1 or 2: `review round N+1` is laid and `qa plan wave M` is blocked by it too. Round 3 with commits pushed: `qa plan wave M` only. Nothing pushed after a passed wave: nothing new; the `approve merge` checkpoint behind this item is next, and its **Before the brief** rewrites the brief's list of open threads from the PR.
