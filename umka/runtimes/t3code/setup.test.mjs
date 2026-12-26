@@ -12,7 +12,8 @@ function fixture(t) {
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const home = path.join(dir, "instance's home");
   const calls = [];
-  const state = { bd: '1.3.1', project: false, failProject: false, pluginVersion: '0.1.0' };
+  const version = JSON.parse(fs.readFileSync(path.join(root, 'umka/.claude-plugin/plugin.json'), 'utf8')).version;
+  const state = { bd: '1.3.1', project: false, failProject: false, pluginVersion: version };
   const options = { mode: 'apply', instance: 'test', home, repos: {}, project: root, t3: '/test/t3' };
   const run = (exe, args, opts) => {
     calls.push({ exe, args });
@@ -89,7 +90,7 @@ test('verify detects changed plugin version and missing receipt', t => {
   const f = fixture(t);
   assert.throws(() => setup({ ...f.options, mode: 'verify' }, f.run, () => {}), /receipt/);
   f.apply();
-  f.state.pluginVersion = '0.1.3';
+  f.state.pluginVersion = '0.0.0';
   assert.throws(() => setup({ ...f.options, mode: 'verify' }, f.run, () => {}), /Plugin version or contents/);
 });
 

@@ -25,6 +25,11 @@ fork of `mattpocock-skills:to-spec`. A fork keeps the upstream voice and records
 forks exist so that an unattended phase can invoke them through the Skill tool and so
 that an install of this plugin depends on nothing outside it.
 
+`umka:addressing-pr-comments` is the owner's skill as it is used by hand, copied byte
+for byte from `.agents/skills/addressing-pr-comments/SKILL.md` of `nomadec/home`. Change
+it there, copy it here, and update its digest in `phases/registry.test.mjs`. What an
+unattended run needs beyond it is in `phases/address.md`.
+
 The boundary between a skill and a phase: the skill owns how to do the job given its
 inputs; the phase owns where the inputs come from, the artifact, and what comes next.
 

@@ -8,7 +8,7 @@ to:
   - phase: address
     when: the PR has open threads before the brief
 artifact: the checkpoint is closed
-ask: the PR URL, the review rounds run, every push-back, the QA waves passed
+ask: the PR URL, the review rounds run, every push-back, every thread that waits for a decision, the QA waves passed
 ---
 # approve merge
 
