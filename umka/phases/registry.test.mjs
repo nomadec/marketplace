@@ -3,8 +3,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { load, parseSkill } from "../lib/phases.mjs";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -63,14 +61,4 @@ test("graph shows rounds on the node label", () => {
   const r = run("graph", fixture("valid"));
   assert.match(r.out, /approve\{\{"approve rounds 2"\}\}/);
   assert.match(r.out, /work\["work 10k"\]/);
-});
-
-test("addressing-pr-comments is the copy of the owner's skill in nomadec/home", () => {
-  const file = path.join(here, "..", "skills", "addressing-pr-comments", "SKILL.md");
-  const digest = createHash("sha256").update(readFileSync(file)).digest("hex");
-  assert.equal(
-    digest,
-    "0129f35bc2d47bea271a3350b0f35088bf43681b402b07e78fd993cf1582e8a3",
-    "skills/addressing-pr-comments/SKILL.md is a byte-for-byte copy of .agents/skills/addressing-pr-comments/SKILL.md of nomadec/home. Change it there, copy it here, and put the new digest in this test. What an unattended run needs beyond it goes in phases/address.md.",
-  );
 });

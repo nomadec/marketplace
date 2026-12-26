@@ -8,7 +8,7 @@ phases and stops. Checkpoints are closed by a human. The plugin holds three laye
 
 | Layer | Folder | What it is |
 | --- | --- | --- |
-| Skills | `skills/` | The library. Every skill is callable as `umka:<name>`. Unprefixed names are Umka's own; `vendor/<author>-<name>` are forks of third-party skills, adapted to run inside a phase, with their origin in the frontmatter and `NOTICE.md`. |
+| Skills | `skills/` | The library. Every skill is callable as `umka:<name>`. Unprefixed names are Umka's own, except `addressing-pr-comments`, the owner's skill copied unchanged; `vendor/<author>-<name>` are forks of third-party skills, adapted to run inside a phase, with their origin in the frontmatter and `NOTICE.md`. |
 | Phases | `phases/` | The assembly. One file per phase: its mode, the skill it runs, where it comes from, where it goes, the artifact it must leave. `phases/registry` lints it, draws it and lists every journey. |
 | Runtimes | `runtimes/` | What starts a turn without a human typing. `terminal/` runs `claude` from a timer; `t3code/` runs T3 Code threads. Both share `lib/`. |
 
@@ -25,10 +25,12 @@ fork of `mattpocock-skills:to-spec`. A fork keeps the upstream voice and records
 forks exist so that an unattended phase can invoke them through the Skill tool and so
 that an install of this plugin depends on nothing outside it.
 
-`umka:addressing-pr-comments` is the owner's skill as it is used by hand, copied byte
-for byte from `.agents/skills/addressing-pr-comments/SKILL.md` of `nomadec/home`. Change
-it there, copy it here, and update its digest in `phases/registry.test.mjs`. What an
-unattended run needs beyond it is in `phases/address.md`.
+`umka:addressing-pr-comments` is neither Umka's own nor a fork. It is the owner's skill
+as it is used by hand, copied byte for byte from
+`.agents/skills/addressing-pr-comments/SKILL.md` of `nomadec/home`. The copy equals its
+source, so it has no prefix and no `origin:`; `skills/addressing-pr-comments.test.mjs`
+pins its digest and names the source. Change it there, copy it here, and update the
+digest. What an unattended run needs beyond it is in `phases/address.md`.
 
 The boundary between a skill and a phase: the skill owns how to do the job given its
 inputs; the phase owns where the inputs come from, the artifact, and what comes next.
@@ -77,7 +79,8 @@ umka/
 │   ├── run/                  the loop entry
 │   ├── findings/
 │   ├── explore/ intake/ answer/ qa-plan/ addressing-pr-comments/
-│   └── vendor/mattpocock-*/  forks of mattpocock-skills
+│   ├── vendor/mattpocock-*/  forks of mattpocock-skills
+│   └── addressing-pr-comments.test.mjs  the pinned digest of the copied skill
 ├── phases/                   one file per phase, registry, tests and fixtures
 ├── lib/                      phases.mjs (the loader), pick.mjs (the pick)
 ├── runtimes/
