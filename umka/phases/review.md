@@ -38,4 +38,4 @@ Reviewed at <sha>
 
 **Reconcile:** a `## Review verdict (round N)` exists on the PR: done.
 
-**Close out:** `checkpoint: decide blocking round N` brief: the line `Blocking: none` or `Blocking: <count>`, the line `Open threads: <count>` (the open threads of `address.md`, counted after the verdict is posted), the blocking bucket one line each, and the line `Move a finding between buckets by editing the verdict on the PR`. Behind it: `address round N` when the PR has open threads, else `qa plan wave M` (M is one more than the last wave, 1 at first).
+**Close out:** `checkpoint: decide blocking round N` brief: the line `Blocking: none` or `Blocking: <count>`, the line `Threads that wait for a reply: <count>` (the test of `address.md`, counted after the verdict is posted), the blocking bucket one line each, and the line `Move a finding between buckets by editing the verdict on the PR`. Behind it: `address round N` when that count is above zero, else `qa plan wave M` (M is one more than the last wave, 1 at first).

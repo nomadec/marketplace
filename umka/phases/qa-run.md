@@ -21,4 +21,4 @@ budget: 150k
 
 **Reconcile:** the wave's result is on the QA issue: done.
 
-**Close out:** failed: `checkpoint: QA wave M failed` brief: the failed steps one line each, the PR comments, and the line `Edit or remove a Blocks merge comment on the PR to change the scope of the next address round`. Passed: `checkpoint: approve merge` brief: the PR URL, the review rounds run, every push-back, the QA waves passed.
+**Close out:** failed: `checkpoint: QA wave M failed` brief: the failed steps one line each, the PR comments, and the line `Edit or remove a Blocks merge comment on the PR to change the scope of the next address round`. Passed: `checkpoint: approve merge` brief: what the `ask:` of `approve-merge.md` lists.

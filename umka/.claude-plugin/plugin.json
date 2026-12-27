@@ -1,7 +1,7 @@
 {
   "name": "umka",
-  "version": "0.1.0",
-  "description": "The delivery loop: a unit of work is a beads epic with one child per phase; a turn works one phase in one fresh session, closes out, lays the next phases and stops. A library of skills (Umka's own and forks of third-party ones), a phase registry that assembles them into journeys, and two runtimes, terminal and T3 Code, that start turns from a timer.",
+  "version": "0.2.0",
+  "description": "The delivery loop: a unit of work is a beads epic with one child per phase; a turn works one phase in one fresh session, closes out, lays the next phases and stops. A library of skills (Umka's own, the owner's addressing-pr-comments and forks of third-party ones), a phase registry that assembles them into journeys, and two runtimes, terminal and T3 Code, that start turns from a timer.",
   "author": {
     "name": "nomadec"
   },
