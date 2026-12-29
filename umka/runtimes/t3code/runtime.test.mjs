@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { tick, inbox, answer, openInbox, resumeInbox, HISTORY_LIMIT } from './runtime.mjs';
+import { tick, inbox, answer, openInbox, resumeInbox, retryOnLock, HISTORY_LIMIT } from './runtime.mjs';
 import { withLock, write } from './setup.mjs';
 
 function fixture(t) {
@@ -193,6 +193,36 @@ test('inbox and tick share a lock and a live owner causes a harmless skip', t =>
     assert.equal(openInbox(f.o, f.run).reason, 'locked');
   });
   assert.equal(f.state.launches, 0);
+});
+
+test('inbox resume retries a transient runtime lock', async t => {
+  const f = fixture(t);
+  f.state.issues[1].labels = ['phase:grill', 'briefed'];
+  openInbox(f.o, f.run);
+  const holding = withLock(`${f.o.home}:runtime`, () => new Promise(resolve => setTimeout(resolve, 50)));
+
+  const result = await retryOnLock(() => resumeInbox(f.o, 'u-1.1', f.run), { attempts: 10, delayMs: 10 });
+  await holding;
+
+  assert.equal(result.status, 'reserved');
+});
+
+test('lock retry stops after its bound and preserves non-lock busy results', async () => {
+  let calls = 0;
+  const locked = await retryOnLock(() => {
+    calls++;
+    return { status: 'busy', reason: 'locked' };
+  }, { attempts: 2, delayMs: 1 });
+  assert.equal(calls, 3);
+  assert.equal(locked.reason, 'locked');
+
+  calls = 0;
+  const busy = await retryOnLock(() => {
+    calls++;
+    return { status: 'busy', inProgress: ['u-1.2'] };
+  }, { attempts: 2, delayMs: 1 });
+  assert.equal(calls, 1);
+  assert.deepEqual(busy.inProgress, ['u-1.2']);
 });
 
 test('inbox conversations can open while an unrelated autonomous phase is running', t => {
